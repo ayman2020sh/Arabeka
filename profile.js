@@ -151,15 +151,16 @@ function renderUserWallet(wallet) {
         el.title = wallet;
         el.style.color = 'var(--success, #22c55e)';
         if (link) link.style.display = 'none';
+        // المحفظة مربوطة: نخلي رابط الإدخال اليدوي ظاهراً باسم «تغيير» عشان تقدر تعدّل العنوان
         const manual = document.getElementById('wallet-manual');
-        if (manual) manual.style.display = 'none';
+        if (manual) { manual.style.display = 'inline'; manual.textContent = '✏️ تغيير'; }
     } else {
         el.textContent = 'غير مرتبطة';
         el.title = '';
         el.style.color = 'var(--text-muted)';
         if (link) link.style.display = 'inline';
         const manual2 = document.getElementById('wallet-manual');
-        if (manual2) manual2.style.display = 'inline';
+        if (manual2) { manual2.style.display = 'inline'; manual2.textContent = '✍️ إدخال يدوي'; }
     }
 }
 
@@ -314,4 +315,4 @@ function loadProfileStats() {
         if (el) el.innerText = snap.size;
     }, e => console.error('my-products listen:', e.message));
     unsubscribeFunctions.push(unsubFollowing, unsubFollowers, unsubPostsCount, unsubMyProducts);
-            }
+}
