@@ -1,4 +1,3 @@
-
 // ===== الملف الشخصي (بياناتي + تعدين ARA) ===== 
 // ================= الملف الشخصي =================
 // ================= تعدين ARA (محاكاة — إنفاذ الـ24 ساعة من الخادم /api/mine) =================
@@ -7,6 +6,7 @@ const MINE_COOLDOWN_MS = 24 * 3600 * 1000;
 let mineLastMs = 0;
 let mineTimer = null;
 
+
 function fmtMineRemaining(ms) {
     if (ms <= 0) return '';
     const totalMin = Math.ceil(ms / 60000);
@@ -14,6 +14,7 @@ function fmtMineRemaining(ms) {
     const h = Math.floor(totalMin / 60), m = totalMin % 60;
     return h > 0 ? (h + ' س ' + m + ' د') : (m + ' د');
 }
+
 
 function renderMineState(d) {
     const btn = document.getElementById('mine-btn');
@@ -51,6 +52,7 @@ function renderMineState(d) {
     }
 }
 
+
 async function startMining() {
     const btn = document.getElementById('mine-btn');
     if (!btn || btn.disabled || !authUid) return;
@@ -78,12 +80,14 @@ async function startMining() {
     }
 }
 
+
 // اختصار عنوان المحفظة للعرض
 function shortenWallet(addr) {
     if (!addr) return '';
     if (addr.length <= 14) return addr;
     return addr.slice(0, 6) + '…' + addr.slice(-4);
 }
+
 
 // صف المحفظة — يُنشأ تلقائياً (يستبدل سطر «تاريخ الانضمام» القديم)
 const WALLET_ROW_HTML =
@@ -92,7 +96,9 @@ const WALLET_ROW_HTML =
     ' <a href="javascript:void(0)" id="wallet-manual" onclick="manualWalletEntry();return false;" style="color: var(--primary); font-size: 13px; text-decoration: underline; margin-inline-start: 6px;">✍️ إدخال يدوي</a>' +
     ' <span id="wallet-note" style="display: none; font-size: 12px; margin-inline-start: 6px;"></span>';
 
+
 let walletNoticeTimer = null;
+
 
 function ensureWalletRow() {
     const existing = document.getElementById('user-wallet');
@@ -120,6 +126,7 @@ function ensureWalletRow() {
     }
 }
 
+
 function ensurePremiumSection() {
     if (document.getElementById('premium-btn')) return;
     const walletEl = document.getElementById('user-wallet');
@@ -131,6 +138,7 @@ function ensurePremiumSection() {
     p.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; gap:8px;"><button id="premium-btn" class="btn" onclick="premiumAction()" style="background: linear-gradient(90deg,#b8860b,#ffd700); color:#1a1a1a; font-weight:bold; width:100%; padding:10px; border:none; border-radius:10px; font-size:14px;">⭐ الاشتراك المميز — 1 Pi / 30 يوم</button></div>';
     walletP.parentElement.insertBefore(p, walletP.nextSibling); // بعد صف المحفظة مباشرة
 }
+
 
 function renderUserWallet(wallet) {
     ensureWalletRow();
@@ -155,6 +163,7 @@ function renderUserWallet(wallet) {
     }
 }
 
+
 // رسالة قصيرة بجانب صف المحفظة (نجاح/خطأ)
 function walletNotice(message, ok) {
     const el = document.getElementById('wallet-note');
@@ -166,27 +175,31 @@ function walletNotice(message, ok) {
     walletNoticeTimer = setTimeout(() => { el.style.display = 'none'; }, 9000);
 }
 
-// إدخال عنوان المحفظة يدوياً (احتياطي عندما لا يمنح Pi الإذن)
+
+// إدخال عنوان المحفظة يدوياً (احتياطي عندما لا يمنح Pi العنوان)
+// نستخدم نافذة التطبيق نفسها (مثل تعديل النبذة) بدل prompt() لأنها لا تظهر خانتها داخل Pi Browser
 function manualWalletEntry() {
     const el = document.getElementById('user-wallet');
     const current = (el && el.title) ? el.title : '';
-    const input = prompt('أدخل عنوان محفظتك (56 حرفاً يبدأ بحرف G):', current);
-    if (input === null || input === undefined) return;
-    const addr = String(input).trim();
-    if (!addr) return;
-    if (!/^G[A-Z2-7]{55}$/.test(addr)) {
-        walletNotice('العنوان غير صحيح — لازم يبدأ بحرف G ويكون 56 حرفاً', false);
-        return;
-    }
-    if (!currentUser) { walletNotice('لازم تسجل الدخول الأول', false); return; }
-    db.collection('users').doc(currentUser).set({ walletAddress: addr, walletAddressSource: 'manual' }, { merge: true })
-        .then(() => {
-            renderUserWallet(addr);
-            walletNotice('✅ تم حفظ عنوان المحفظة', true);
-        })
-        .catch(e => walletNotice('فشل حفظ المحفظة: ' + e.message, false));
+    openCustomModal('عنوان المحفظة (56 حرفاً يبدأ بحرف G)', current, function (input) {
+        // نشيل أي مسافات أو أسطر دخلت مع اللصق، ونحوّل لحروف كبيرة
+        const addr = String(input || '').replace(/\s+/g, '').toUpperCase();
+        if (!addr) return;
+        if (!/^G[A-Z2-7]{55}$/.test(addr)) {
+            walletNotice('العنوان غير صحيح — لازم يبدأ بحرف G ويكون 56 حرفاً', false);
+            return;
+        }
+        if (!currentUser) { walletNotice('لازم تسجل الدخول الأول', false); return; }
+        db.collection('users').doc(currentUser).set({ walletAddress: addr, walletAddressSource: 'manual' }, { merge: true })
+            .then(() => {
+                renderUserWallet(addr);
+                walletNotice('✅ تم حفظ عنوان المحفظة', true);
+            })
+            .catch(e => walletNotice('فشل حفظ المحفظة: ' + e.message, false));
+    });
 }
 window.manualWalletEntry = manualWalletEntry;
+
 
 function loadUserBio() {
     const unsubscribe = db.collection("users").doc(currentUser).onSnapshot(doc => {
@@ -216,6 +229,7 @@ function loadUserBio() {
     unsubscribeFunctions.push(unsubscribe);
 }
 
+
 let activeCallback = null;
 function openCustomModal(title, val1, cb) {
     document.getElementById('modal-title').innerText = title;
@@ -231,6 +245,7 @@ function saveModal() {
     closeModal();
 }
 
+
 function editBio() {
     const currentBio = document.getElementById('user-bio').innerText;
     openCustomModal("تعديل النبذة", currentBio === 'user-unknown' ? '' : currentBio, (newBio) => {
@@ -241,6 +256,7 @@ function editBio() {
     });
 }
 
+
 function applyAvatarToCircle(url) {
     const circle = document.getElementById('user-avatar-circle');
     if (!circle) return;
@@ -249,6 +265,7 @@ function applyAvatarToCircle(url) {
     else { circle.style.backgroundImage = 'none'; circle.childNodes[0].nodeValue = 'A'; }
 }
 
+
 function applyNavAvatar(url) {
     const el = document.getElementById('nav-avatar-circle');
     if (!el) return;
@@ -256,6 +273,7 @@ function applyNavAvatar(url) {
     if (safeUrl) { el.style.backgroundImage = `url('${safeUrl}')`; el.innerText = ''; }
     else { el.style.backgroundImage = 'none'; el.innerText = currentUser ? currentUser.charAt(0).toUpperCase() : 'A'; }
 }
+
 
 function editAvatar() {
     openCustomModal("رابط صورة الحساب", "", (newUrl) => {
@@ -266,6 +284,7 @@ function editAvatar() {
             .catch(e => showError("خطأ بحفظ الصورة: " + e.message));
     });
 }
+
 
 function loadProfileStats() {
     const unsubFollowing = db.collection('follows').where('follower', '==', currentUser).onSnapshot(snap => {
@@ -295,5 +314,4 @@ function loadProfileStats() {
         if (el) el.innerText = snap.size;
     }, e => console.error('my-products listen:', e.message));
     unsubscribeFunctions.push(unsubFollowing, unsubFollowers, unsubPostsCount, unsubMyProducts);
-}
-
+            }
