@@ -1,5 +1,5 @@
-          
-        :root { 
+:root { 
+            --sys-nav-offset: 0px; /* يضبطها auth.js على أندرويد لرفع القائمة السفلية فوق أزرار الجهاز */
             --primary: #C9A227; 
             --primary-dark: #8a6d1a; 
             --bg-color: #060607; 
@@ -15,7 +15,7 @@
         
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        body { background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: calc(80px + env(safe-area-inset-bottom)); min-height: 100vh; }
+        body { background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--sys-nav-offset))); min-height: 100vh; }
         
         .header { background-color: var(--card-bg); color: white; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .container { padding: 15px; }
@@ -23,6 +23,7 @@
         .page.active { display: block; }
         
         .card { background: var(--card-bg); border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); border: 1px solid var(--border); }
+
 
         /* الكارت الرئيسي */
         .main-card { background: linear-gradient(135deg, #0a1030 0%, #142a63 55%, #1e5fb8 100%); color: white; border-radius: 20px; padding: 22px 16px; margin-bottom: 15px; display: flex; flex-direction: row; align-items: center; gap: 12px; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5); }
@@ -37,12 +38,14 @@
         .login-btn-card:hover { transform: scale(1.02); box-shadow: 0 6px 30px rgba(255, 215, 0, 0.4); }
         .login-btn-card:active { transform: scale(0.97); }
 
+
         .card-image-wrap { flex-shrink: 0; width: 61%; max-width: 205px; position: relative; }
         .card-image-wrap img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); position: relative; z-index: 1; }
         .deco-diamond { position: absolute; z-index: 2; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)); pointer-events: none; line-height: 1; }
         .deco-diamond.d1 { font-size: 42px; top: -14px; right: 8px; transform: rotate(-8deg); }
         .deco-diamond.d2 { font-size: 24px; top: 6px; right: -6px; transform: rotate(10deg); }
         .deco-diamond.d3 { font-size: 22px; bottom: -6px; right: 30px; transform: rotate(-6deg); }
+
 
         .promo-card-purple { background: linear-gradient(135deg, #1a1a1a, #2b2620); color: white; border-radius: 15px; padding: 25px 20px; margin-bottom: 15px; text-align: center; }
         .promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
@@ -76,7 +79,7 @@
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
         .modal-content { background: var(--card-bg); padding: 20px; border-radius: 15px; width: 85%; text-align: center; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
         
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background-color: var(--card-bg); display: flex; justify-content: space-around; padding: 10px 0; padding-bottom: calc(10px + env(safe-area-inset-bottom, 20px)); border-top: 1px solid var(--border); z-index: 100; box-sizing: border-box; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background-color: var(--card-bg); display: flex; justify-content: space-around; padding: 10px 0; padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--sys-nav-offset))); border-top: 1px solid var(--border); z-index: 100; box-sizing: border-box; }
         .nav-item { text-align: center; color: var(--text-muted); cursor: pointer; flex: 1; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: color 0.3s; padding: 5px 0; background: transparent; border: none; }
         .nav-item.active { color: var(--primary); font-weight: bold; }
         
@@ -92,6 +95,7 @@
         .back-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
         .back-btn { background: none; border: none; color: var(--primary); font-size: 22px; cursor: pointer; padding: 5px; line-height: 1; }
 
+
         .stat-block { cursor: pointer; padding: 6px 10px; border-radius: 10px; transition: background 0.2s; }
         .stat-block:hover { background: rgba(138, 43, 226, 0.1); }
         .stat-number { font-size: 22px; font-weight: bold; color: var(--primary); }
@@ -104,6 +108,7 @@
         .category-btn.active { background: linear-gradient(90deg, var(--primary-dark), var(--primary)); border-color: transparent; font-weight: bold; }
         .product-category-tag { position: absolute; top: -1px; right: -1px; background: rgba(138, 43, 226, 0.9); padding: 4px 10px; border-bottom-left-radius: 10px; font-size: 11px; font-weight: bold; color: white; z-index: 2; }
         .official-badge { color: #00d2ff; font-size: 10px; background-color: rgba(0, 210, 255, 0.1); padding: 2px 6px; border-radius: 4px; margin-right: 5px; display: inline-block; margin-top: 3px; border: 1px solid rgba(0, 210, 255, 0.3); }
+
 
         /* --- [أنا Claude #1] — 2026-08-13: صورة المستخدم بجانب الاسم + الملف الشخصي العام + الأصدقاء --- */
         .post-author-link { display: flex; align-items: center; gap: 8px; cursor: pointer; }
