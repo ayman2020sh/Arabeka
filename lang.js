@@ -5,9 +5,26 @@
    أو قاعدة نمطية في patterns إذا كان النص يحتوي أرقاماً/متغيرات.
    ============================================================ */
 
+
 window.ARABEKA_LANG = {
 
+
     dict: {
+        /* ===== القائمة الجانبية الجديدة ===== */
+        "الإشعارات": "Notifications",
+        "تعدين ARA": "ARA Mining",
+        "أرابيكا · Pi Testnet": "Arabeka · Pi Testnet",
+        "الطلبات": "Orders",
+        "حسابي": "My Account",
+        "أدوات": "Tools",
+        "المبيعات": "Sales",
+        "المشتريات": "Purchases",
+        "ضبط الخصوصية": "Privacy Settings",
+        "قريباً": "Soon",
+        "معرّفك:": "Your ID:",
+        "الاشتراك المميز": "Premium Subscription",
+        "1 Pi شهرياً · شارة ⭐": "1 Pi / month · ⭐ badge",
+        "3.14 ARA كل 24 ساعة": "3.14 ARA every 24 hours",
         /* ===== الواجهة العامة ===== */
         "أرابيكا - مجتمع التجارة الرقمية": "Arabeka - Digital Commerce Community",
         "أرابيكا🎗": "Arabeka 🎗",
@@ -22,6 +39,7 @@ window.ARABEKA_LANG = {
         "إغلاق": "Close",
         "مسح": "Clear",
         "الحقل الأول": "First field",
+
 
         /* ===== شاشة الدخول ===== */
         "مرحباً بك في مجتمع أرابيكا": "Welcome to the Arabeka Community",
@@ -46,11 +64,13 @@ window.ARABEKA_LANG = {
         "إعادة توثيق صامتة مع Pi فشلت:": "Silent Pi re-auth failed:",
         "هل تريد تسجيل الخروج؟": "Do you want to log out?",
 
+
         /* ===== التنقل والتبويبات ===== */
         "الملف الشخصي": "Profile",
         "الإعدادات": "Settings",
         "البحث والأصدقاء": "Search & Friends",
         "طلباتي": "My Orders",
+
 
         /* ===== التغذية (المنشورات) ===== */
         "💬 عام": "💬 General",
@@ -80,6 +100,7 @@ window.ARABEKA_LANG = {
         "المشاركة مش مدعومة": "Sharing not supported",
         "مجهول": "Anonymous",
         "منشورات المستخدم": "User Posts",
+
 
         /* ===== المتجر ===== */
         "➕ أضف منتجك للسوق": "➕ Add your product to the market",
@@ -129,6 +150,7 @@ window.ARABEKA_LANG = {
         "تم الدفع لكن تعذر تأكيده الآن، سيُستكمل تلقائياً عند فتح التطبيق.": "Payment made but couldn't be confirmed now; it will complete automatically when you open the app.",
         "خطأ في الشبكة": "Network error",
 
+
         /* ===== الطلبات ===== */
         "🛍️ مشترياتي": "🛍️ My Purchases",
         "💰 مبيعاتي": "💰 My Sales",
@@ -171,6 +193,7 @@ window.ARABEKA_LANG = {
         "المنشورات": "Posts",
         "عروض البيع": "Listings",
 
+
         "المحفظة: ": "Wallet: ",
         "المحفظة:": "Wallet:",
         "غير مرتبطة": "Not linked",
@@ -185,6 +208,7 @@ window.ARABEKA_LANG = {
         "الحقل مطلوب": "This field is required",
         "رابط صورة الحساب": "Profile picture URL",
         "الرابط غير صالح — لازم يبدأ بـ http:// أو https://": "Invalid URL — must start with http:// or https://",
+
 
         /* ===== الأصدقاء والمتابعة ===== */
         "أصدقاء": "Friends",
@@ -209,10 +233,12 @@ window.ARABEKA_LANG = {
         "لسه بيجهز الاتصال الآمن، حاول تاني بعد ثانية": "Secure connection is still preparing, try again in a moment",
         "✔️ قبول طلب الصداقة": "✔️ Accept friend request",
 
+
         /* ===== الدعم ===== */
         "الدعم": "Support",
         "مساعد أرابيكا": "Arabeka Assistant",
         "الإعداد قيد التطوير 🤌": "This feature is coming soon 🤌",
+
 
         /* ===== إضافات 2026-09-10: نصوص ناقصة + احتياط للنسخة المشوّهة ===== */
         "✏️ تعديل": "✏️ Edit",
